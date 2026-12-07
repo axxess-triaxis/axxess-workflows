@@ -1,0 +1,46 @@
+name: CI
+
+# Each reusable workflow tested on itself, against the fixtures in tests/fixtures.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    uses: ./.github/workflows/python-ci.yml
+    with:
+      requirements: tests/fixtures/python-app/requirements-dev.txt
+      pythonpath: tests/fixtures/python-app/src
+      pytest-args: -q tests/fixtures/python-app/tests
+      temp-dirs: FIXTURE_DATA_DIR
+
+  # e2e is off (no Playwright in the fixture); the emulator job runs a Java command to prove that
+  # job works.
+  next-ci:
+    uses: ./.github/workflows/next-ci.yml
+    with:
+      working-directory: tests/fixtures/next-app
+      e2e-command: ""
+      emulator-command: java -version
+
+  # A gate that should pass, so the audit, summary, artifact and gate step all run on every PR.
+  repowatch:
+    uses: ./.github/workflows/repowatch.yml
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      checks: read
+    with:
+      repos: axxess-workflows
+      fail-on: conflict_merges
+      artifact-name: repowatch-report-ci
+      retention-days: 7
