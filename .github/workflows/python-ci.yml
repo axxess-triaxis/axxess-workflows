@@ -26,6 +26,7 @@ on:
         type: string
         default: src
       pytest-args:
+        description: Split on spaces, without shell quoting (so no -k 'a b'; use a pytest.ini marker instead)
         type: string
         default: "-q"
       extra-command:
@@ -66,7 +67,7 @@ jobs:
         run: |
           read -ra names <<< "$NAMES"
           for name in "${names[@]}"; do
-            if ! [[ "$name" =~ ^[A-Z][A-Z0-9_]*$ ]] || [[ "$name" =~ ^(GITHUB_|RUNNER_|ACTIONS_) ]] || [ "$name" = PATH ]; then
+            if ! [[ "$name" =~ ^[A-Z][A-Z0-9_]*$ ]] || [[ "$name" =~ ^(GITHUB_|RUNNER_|ACTIONS_|PYTHON|PYTEST_) ]] || [ "$name" = PATH ]; then
               echo "::error::temp-dirs: $name is not an allowed env var name"
               exit 1
             fi

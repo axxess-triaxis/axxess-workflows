@@ -20,6 +20,12 @@ name: repowatch (reusable)
 # dependencies). The job's GITHUB_TOKEN reads public repos and its own repo. Dependabot alerts on
 # other repos need the optional `token` secret (read access plus Dependabot alerts); without it
 # they show as a warning, not a finding.
+#
+# Who can see the report: the job summary and the artifact list every audited repo with its
+# findings, including open Dependabot alerts. On a public repo anyone can read them. So a public
+# caller audits only itself and passes no `token`: an alert list there would publish unpatched
+# vulnerabilities. Pass a token that reads private repos or Dependabot alerts only from a
+# private caller (the suite's weekly run lives in the private axxess-suite).
 
 on:
   workflow_call:

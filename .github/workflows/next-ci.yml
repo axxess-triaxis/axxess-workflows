@@ -132,7 +132,7 @@ jobs:
           {
             echo "paths<<EOF"
             while IFS= read -r p; do
-              [ -n "$p" ] && echo "${DIR%/}/$p"
+              if [ -n "$p" ]; then echo "${DIR%/}/$p"; fi
             done <<< "$PATHS"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
