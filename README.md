@@ -8,7 +8,7 @@ Callers pin a tag, for example `@v1.0.0`.
 
 | Workflow | What |
 | --- | --- |
-| `python-ci.yml` | Python CI for STILL, Callismatic and Omnidamus: hash-locked requirements installed wheels-only, the package on `PYTHONPATH` rather than installed, `pytest`, an optional extra command. The job is named `pytest` so RepoWatch sees the test run. |
+| `python-ci.yml` | Python CI for STILL, Callismatic and Omnidamus: hash-locked requirements installed wheels-only, the package on `PYTHONPATH` rather than installed, `pytest`, an optional extra command. `temp-dirs` points the named env vars at empty folders outside the checkout, for tests that write files. The job is named `pytest` so RepoWatch sees the test run. |
 | `next-ci.yml` | CI for the pnpm + Next.js apps (PORT4LLEO, Linksmarty): typecheck, lint, Vitest, an optional extra check, build, Playwright. Each command is an input (`""` skips it); `emulator-command` runs in a second job with Java. The job is named `vitest + playwright` (`vitest` without e2e). |
 | `repowatch.yml` | RepoWatch audit, pinned by commit SHA (`repowatch-ref`), on the caller's org or a `repos` list. Uploads the JSON and HTML report plus a Markdown summary. Report-only by default; `fail-on` (for example `dependabot:high,pii,untested_deploys`) fails the job. Optional `token` secret for Dependabot alerts on other repos. The caller grants `contents`, `pull-requests`, `actions` and `checks` read. |
 | `render-deploy.yml` | Render deploy through a deploy hook, guarded: staging never targets a production host, production only targets a registered one. The guard and registry come from the private `axxess-suite`, so callers pass a read-only `suite-token`. Runs in the GitHub environment named by `stage`. |

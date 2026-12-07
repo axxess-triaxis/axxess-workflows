@@ -32,6 +32,10 @@ on:
         description: Optional command run after the tests (for example cfn-lint template.yaml)
         type: string
         default: ""
+      temp-dirs:
+        description: Space-separated env var names, each pointed at a fresh empty directory for the tests (for example CALLISMATIC_DATA_DIR)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -53,6 +57,23 @@ jobs:
           REQUIREMENTS: ${{ inputs.requirements }}
         run: |
           pip install --require-hashes --only-binary :all: -r "$REQUIREMENTS"
+      # Tests that write files get an empty directory outside the checkout, so tracked files are
+      # neither read nor changed.
+      - name: Temp dirs
+        if: inputs.temp-dirs != ''
+        env:
+          NAMES: ${{ inputs.temp-dirs }}
+        run: |
+          read -ra names <<< "$NAMES"
+          for name in "${names[@]}"; do
+            if ! [[ "$name" =~ ^[A-Z][A-Z0-9_]*$ ]] || [[ "$name" =~ ^(GITHUB_|RUNNER_|ACTIONS_) ]] || [ "$name" = PATH ]; then
+              echo "::error::temp-dirs: $name is not an allowed env var name"
+              exit 1
+            fi
+            dir="$RUNNER_TEMP/temp-dirs/$name"
+            mkdir -p "$dir"
+            echo "$name=$dir" >> "$GITHUB_ENV"
+          done
       - name: Tests
         env:
           PYTHONPATH: ${{ inputs.pythonpath }}

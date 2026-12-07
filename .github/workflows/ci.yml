@@ -20,6 +20,7 @@ jobs:
       requirements: tests/fixtures/python-app/requirements-dev.txt
       pythonpath: tests/fixtures/python-app/src
       pytest-args: -q tests/fixtures/python-app/tests
+      temp-dirs: FIXTURE_DATA_DIR
 
   # e2e is off (no Playwright in the fixture); the emulator job runs a Java command to prove that
   # job works.
