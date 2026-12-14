@@ -18,8 +18,8 @@ name: render-deploy (reusable)
 #
 # The guard (scripts/render_deploy_guard.py) refuses a staging deploy aimed at a production host,
 # a production deploy aimed at anything but a registered production host, and a hook that is not
-# https://api.render.com/deploy/... . It reads the guard and the registry from axxess-suite, which
-# is private, so callers pass a read-only token for it (plan risk "Private dependencies").
+# https://api.render.com/deploy/... . It reads the guard and the registry from axxess-suite (now
+# public) with the read-only token callers pass; the suite-token input is still required.
 
 on:
   workflow_call:
