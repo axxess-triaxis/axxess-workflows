@@ -25,7 +25,8 @@ name: repowatch (reusable)
 # findings, including open Dependabot alerts. On a public repo anyone can read them. So a public
 # caller audits only itself and passes no `token`: an alert list there would publish unpatched
 # vulnerabilities. Pass a token that reads private repos or Dependabot alerts only from a
-# private caller (the suite's weekly run lives in the private axxess-suite).
+# private caller. The suite's weekly run lives in axxess-suite, which is public, so its token
+# must not read Dependabot alerts.
 
 on:
   workflow_call:
